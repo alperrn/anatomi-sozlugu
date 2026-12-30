@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kemik, Eklem, Kas, Damar ve Sinir Sistemi ders slaytlarından derlenen 1.011 terimlik interaktif Anatomi Terminoloji Sözlüğü ve Hızlı Tekrar (Flashcard) uygulaması." />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Anatomi Terminoloji Sözlüğü — 1.011 Terim</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Navigasyon -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./" aria-label="Anatomi Sözlüğü Ana Sayfa">
+        <span class="brand-logo" aria-hidden="true">⚕️</span>
+        <span class="brand-text">
+          <span class="brand-title">Anatomi Sözlüğü</span>
+          <span class="count-pill" id="totalBadge">1.011 Terim</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <button class="nav-btn nav-btn-accent" id="flashcardBtn" type="button" title="Mevcut filtrelenmiş terimlerle kart çalışması başlat">
+          <span aria-hidden="true">🧠</span>
+          <span class="btn-label">Hızlı Tekrar</span>
+        </button>
+        <button class="nav-btn" id="randomBtn" type="button" title="Rastgele bir terim aç">
+          <span aria-hidden="true">🎲</span>
+          <span class="btn-label">Rastgele</span>
+        </button>
+        <button class="nav-btn" id="favFilterBtn" type="button" aria-pressed="false" title="Sadece favori terimleri göster">
+          <span aria-hidden="true">⭐</span>
+          <span class="btn-label">Favoriler</span>
+          <span class="mini-badge" id="favCountBadge">0</span>
+        </button>
+        <button class="nav-btn icon-only-mobile" id="themeToggle" type="button" aria-label="Temayı değiştir">
+          🌙 <span class="btn-label">Koyu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Arama Kontrol Paneli -->
+    <section class="controls-panel" aria-label="Arama ve Filtreler">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="eyebrow">TIP FAKÜLTESİ • ANATOMİ ARŞİVİ</span>
+          <h1>Anatomi Terminoloji Sözlüğü</h1>
+          <p>Kemik, Eklem, Kas, Damar ve Sinir Sistemi slaytlarındaki metinler ile diyagram görsellerinden derlenen interaktif terminoloji rehberi.</p>
+        </div>
+        <div class="quick-stats" aria-label="Özet istatistikler">
+          <div class="stat-pill">
+            <strong id="statTotal">1.011</strong>
+            <span>Terim</span>
+          </div>
+          <div class="stat-pill">
+            <strong>5</strong>
+            <span>Ana Sistem</span>
+          </div>
+          <div class="stat-pill">
+            <strong id="statFavs">0</strong>
+            <span>Favori</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arama Kutusu -->
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Latince terim, Türkçe anlam veya slayt ifadesi ara... (örn: arcus vertebrae, ginglymus, foramen)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="search-right">
+          <span class="kbd-hint" title="Aramaya odaklanmak için / tuşuna basın">/</span>
+          <button id="clearBtn" type="button" title="Aramayı temizle" aria-label="Aramayı temizle">✕</button>
+        </div>
+      </div>
+
+      <!-- Konu Sekmeleri -->
+      <div class="topic-tabs" id="topicTabs" role="tablist" aria-label="Konu Filtresi"></div>
+
+      <!-- Filtre Seçicileri -->
+      <div class="filter-toolbar">
+        <div class="field">
+          <label for="regionSelect">Slayt / Bölüm</label>
+          <select id="regionSelect"></select>
+        </div>
+        <div class="field">
+          <label for="categorySelect">Terim Türü</label>
+          <select id="categorySelect"></select>
+        </div>
+        <div class="field">
+          <label for="originSelect">Kaynak Türü</label>
+          <select id="originSelect">
+            <option value="Tümü">Tüm Kaynaklar</option>
+            <option value="both">Metin + Görsel (Her İkisi)</option>
+            <option value="has-image">Görsellerde Geçenler (Tümü)</option>
+            <option value="only-image">Sadece Görsellerde</option>
+            <option value="has-text">Metinlerde Geçenler (Tümü)</option>
+            <option value="only-text">Sadece Metinlerde</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortSelect">Sıralama</label>
+          <select id="sortSelect">
+            <option value="auto">Varsayılan (Aramada İlgililik)</option>
+            <option value="az">Alfabetik (A → Z)</option>
+            <option value="za">Alfabetik (Z → A)</option>
+            <option value="freq">En Sık Geçenler</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Harf Çubuğu -->
+      <div class="alpha-bar" id="alphaBar" aria-label="Harf Filtresi"></div>
+    </section>
+
+    <!-- Durum & Görünüm Çubuğu -->
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="result-count" id="resultCount">Yükleniyor...</span>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+      <div class="view-toggle" role="group" aria-label="Görünüm Modu">
+        <button class="view-btn active" id="viewGridBtn" type="button">Kartlar</button>
+        <button class="view-btn" id="viewListBtn" type="button">Liste</button>
+      </div>
+    </div>
+
+    <!-- Kartlar Izgarası -->
+    <section class="grid" id="cardsGrid" aria-live="polite">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </section>
+
+    <div class="load-more-wrap" id="loadMoreWrap"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Anatomi Terminoloji Sözlüğü • 1.011 Terim</span>
+      <a href="https://github.com/alperrn/anatomi-sozlugu" target="_blank" rel="noopener noreferrer">GitHub Repo →</a>
+    </div>
+  </footer>
+
+  <!-- Terim Detay Modalı -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTermTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="detailTermTitle"></h2>
+          <div class="meta-row" id="detailMeta"></div>
+        </div>
+        <button type="button" class="modal-close" id="detailCloseBtn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal" id="detailCopyBtn">📋 Terimi Kopyala</button>
+        <button type="button" class="btn-modal btn-modal-fav" id="detailFavBtn">☆ Favoriye Ekle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hızlı Tekrar (Flashcard) Modalı -->
+  <div class="modal-backdrop" id="flashModal" role="dialog" aria-modal="true" aria-labelledby="flashTitle" hidden>
+    <div class="modal-card flash-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="flashTitle">🧠 Hızlı Tekrar Kartları</h2>
+          <p class="flash-sub" id="flashProgress">1 / 10</p>
+        </div>
+        <button type="button" class="modal-close" id="flashCloseBtn" aria-label="Kapat">✕</button>
+      </div>
+
+      <div class="flash-progress-track">
+        <div class="flash-progress-fill" id="flashProgressBar"></div>
+      </div>
+
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Kartı çevir">
+        <div class="flashcard-face" id="flashcardContent"></div>
+        <span class="flash-hint" id="flashHint">Anlamı görmek için karta tıklayın veya Boşluk tuşuna basın</span>
+      </div>
+
+      <div class="flash-controls">
+        <button type="button" class="btn-modal" id="flashPrevBtn">← Önceki</button>
+        <button type="button" class="btn-modal" id="flashFlipBtn">🔄 Çevir</button>
+        <button type="button" class="btn-modal btn-modal-fav" id="flashFavBtn">☆ Favori</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="flashNextBtn">Sonraki →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim & Yukarı Çık -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <button id="topBtn" type="button" title="Yukarı çık" aria-label="Yukarı çık">↑</button>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
