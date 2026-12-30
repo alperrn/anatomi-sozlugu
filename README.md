@@ -11,7 +11,7 @@ Kemik, Eklem, Kas, Damar ve Sinir Sistemi ders slaytlarındaki metinler ile diya
 - **🌙 Açık / Koyu Tema & Tam Responsive:** Mobil, tablet ve masaüstü uyumlu modern arayüz.
 
 ## 🌐 Canlı Yayın
-- https://alperrn.github.io/anatomi-sozlugu/
+- https://anatomi-sozlugu-pi.vercel.app
 
 ## 🚀 Yerelde Çalıştırma
 ```bash
